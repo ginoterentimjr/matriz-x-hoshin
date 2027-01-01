@@ -31,7 +31,7 @@ const F={cliente:T.cliente,curto:T.h.curto,longo:T.h.longo,colegiado:T.rot.coleg
   pesos:D.met.reduce((a,m)=>a+m.peso,0),teto:tf(D.teto),comb:nf(L0.length),nfront:F0.length,
   Bv:nf(B.v),Br:nf(B.r),Bc:nf(B.c,1),Cv:nf(C.v),Cr:nf(C.r),Cc:nf(C.c,1),Ev:nf(Ep.v),Er:nf(Ep.r),dEB:nf(Math.round(Ep.v)-Math.round(B.v)),Av:nf(A.v),Ar:nf(A.r),Ac:nf(A.c,1),
   dCB:nf(Math.abs(dv(C,B))),dCB_sinal:dv(C,B)>=0?'a mais':'a menos',pCB:pct(C.r,B.r),pCB_sinal:C.r<=B.r?'menos':'mais',pCB_comp:C.r<=B.r?'menor':'maior',dCA:nf(dv(C,A)),pAC:pct(A.r,C.r),
-  custoCB:Math.abs(C.c-B.c)<.05?'o mesmo custo':`R$ ${nf(Math.abs(C.c-B.c),1)} milhão${Math.abs(C.c-B.c)>=2?'ões':''} ${C.c<B.c?'a menos':'a mais'}`,
+  custoCB:Math.abs(C.c-B.c)<.05?'o mesmo custo':`R$ ${nf(Math.abs(C.c-B.c),1)} milh${Math.abs(C.c-B.c)>=2?'ões':'ão'} ${C.c<B.c?'a menos':'a mais'}`,
   faltaC:lst(semForte(C)),faltaC_n:semForte(C).length,faltaB:lst(semLig(B)),faltaLac:LAC?lst(semLig(LAC)):'',faltaB_n:semLig(B).length,faltaB_forte:lst(semForte(B)),
   atendA:D.met.filter((m,k)=>A.l>>k&1).length,atendB:D.met.filter((m,k)=>B.l>>k&1).length,atendC:D.met.filter((m,k)=>C.l>>k&1).length};
 const fmt=s=>s==null?'':String(s).replace(/\{(\w+)\}/g,(z,k)=>k in F?F[k]:z);
